@@ -1,5 +1,14 @@
 { config, lib, pkgs, username, ... }:
-{
+
+let cfg = config.LucasNT.openssh;
+in {
+  options.LucasNT.openssh = {
+    allowed_users = lib.mkOption {
+      type = lib.types.listOf lib.types.str;
+      default = [ ];
+      description = "List of the allowed users";
+    };
+  };
   config = {
     services.openssh = {
       enable = true;
@@ -29,6 +38,9 @@
         	"sntrup761x25519-sha512@openssh.com"
         ];
       };
+    };
+    users.groups.ssh_users = {
+      members = cfg.allowed_users;
     };
   };
 }
