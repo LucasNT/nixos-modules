@@ -28,6 +28,7 @@ in {
     systemd.services."update-system" = {
       script = ''
         set -eu
+        PATH=$PATH:${pkgs.git}/bin
         GENERATIONS_COUNT=$(${pkgs.nixos-rebuild}/bin/nixos-rebuild list-generations | wc -l)
         ${pkgs.coreutils}/bin/sleep 60
         ${pkgs.coreutils}/bin/echo "Nix Rebuild Started"
