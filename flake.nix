@@ -11,6 +11,7 @@
       hardenedOpenssh = import ./nixosModules/openssh.nix;
       qmk = import ./nixosModules/qmk.nix;
       gui = import ./nixosModules/graphical-interface.nix;
+      updateSystem = import ./nixosModules/updateSystem.nix;
     };
   };
 }
