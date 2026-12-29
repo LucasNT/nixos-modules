@@ -31,7 +31,7 @@ in {
         GENERATIONS_COUNT=$(${pkgs.nixos-rebuild}/bin/nixos-rebuild list-generations | wc -l)
         ${pkgs.coreutils}/bin/sleep 60
         ${pkgs.coreutils}/bin/echo "Nix Rebuild Started"
-        ${pkgs.nixos-rebuild}/bin/nixos-rebuild --flake ${cfg.flakePath} --verbose boot; then
+        ${pkgs.nixos-rebuild}/bin/nixos-rebuild --flake ${cfg.flakePath} --verbose boot
         if [ $? -eq 0 ]; then
             ${pkgs.coreutils}/bin/echo "Nix Rebuild Succed"
             GENERATION_COUNT2=$(${pkgs.nixos-rebuild}/bin/nixos-rebuild list-generations | wc -l)
