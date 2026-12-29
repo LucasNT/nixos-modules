@@ -28,11 +28,14 @@ in {
     systemd.services."update-system" = {
       script = ''
         set -eu
+        GENERATIONS_COUNT=\$(${pkgs.nixos-rebuild}/bin/nixos-rebuild list-generations | wc -l)
         ${pkgs.coreutils}/bin/sleep 60
         ${pkgs.coreutils}/bin/echo "Nix Rebuild Started"
-        if ${pkgs.nixos-rebuild}/bin/nixos-rebuild --flake ${cfg.flakePath} --verbose boot; then
+        ${pkgs.nixos-rebuild}/bin/nixos-rebuild --flake ${cfg.flakePath} --verbose boot; then
+        if [ $? -eq 0 ]; then
             ${pkgs.coreutils}/bin/echo "Nix Rebuild Succed"
-            if [ "${toString cfg.resetPcOnSuccessUpdate}" ]  ; then
+            GENERATION_COUNT2=\$(${pkgs.nixos-rebuild}/bin/nixos-rebuild list-generations | wc -l)
+            if [ "${toString cfg.resetPcOnSuccessUpdate}" ] && [ $GENERATION_COUNT2 -gt $GENERATIONS_COUNT ]  ; then
               reboot
             fi
         else
